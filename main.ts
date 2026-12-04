@@ -105,8 +105,11 @@ function scoreGame(g: Game): Scored {
 }
 
 function main(): void {
-  const inputDir = process.argv[2] ?? "/input";
-  const outputDir = process.argv[3] ?? "/output";
+  // argv wins (local testing), then the harness's env vars (grade-local's
+  // process driver and any launcher that maps the mounts), then the
+  // sandbox paths the real grader mounts.
+  const inputDir = process.argv[2] ?? process.env.MAKEFUN_INPUT_DIR ?? "/input";
+  const outputDir = process.argv[3] ?? process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   const files = readdirSync(inputDir).filter((f) => f.endsWith(".in"));
   if (files.length === 0) return;
   files.sort();
